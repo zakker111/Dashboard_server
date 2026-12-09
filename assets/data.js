@@ -38,7 +38,7 @@ window.DASHBOARD_DATA = {
     time: '03:14',
     date: '2026-12-08',
     address: 'Example Street 12, Sampletown',
-    cam: 'Front door (demo camera)'
+    cam: 'Phone front camera (demo)'
   },
 
   tracks: [
