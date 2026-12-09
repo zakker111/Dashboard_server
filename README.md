@@ -19,6 +19,9 @@ The demo page does not read real values. The reader that reads the machine
 numbers is not in this repository, except the SSD reader in section 4. Section 3
 lists what such a reader must read.
 
+The demo page also loads nothing from the internet. It has no fonts, no maps and
+no live data from another site. It reads only its own files.
+
 ## What you need
 
 - A Linux computer that stays on. The steps assume Debian or Ubuntu.
@@ -548,6 +551,22 @@ address only works at home.
 0.0.0.0, so it does. If you change it to 127.0.0.1, the phone cannot connect.
 MagicDNS must also be on in the admin console.
 
+### Keep it private
+
+Your server has two doors: your own network and your tailnet. Keep it that way.
+
+- Do not open a port on your router.
+- Do not forward a port.
+- Do not put the dashboard on a public link, a tunnel or a free hosting service.
+- Do not share a public address for the page.
+
+The page holds private data: your machine, your phone position and your photos.
+A public link would show all of it. Your own network is private. The tailnet is
+private. Nothing else is needed.
+
+If you want one more fence, allow port 8787 only from your own network and the
+tailnet, and drop it everywhere else.
+
 ---
 
 ## 9. The journey card
@@ -652,6 +671,9 @@ What you get:
 - **Back up:** the next ping arrives and the phone gets one message.
 - **Retry on boot:** OnBootSec=2min sends a ping two minutes after boot, so a
   short power cut does not look like a long outage.
+
+This service only sends a small message out. It does not open your server to
+the internet, and it holds no private data.
 
 **The catch:** the timer only runs while the machine is on. A powered-off laptop
 is reported as down, and that is correct.
