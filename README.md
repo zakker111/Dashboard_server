@@ -32,9 +32,11 @@ mkdir -p /home/YOUR_USER/dashboard/.state
 cd /home/YOUR_USER/dashboard
 ```
 
-Create server.py with the content shown in the file `server.py` in this
-guide's companion steps: a handler that serves `index.html`, the `assets/`
-folder, and one small JSON file per card from `.state/`. The port is 8787.
+Copy `server/server.py` from this repository into the dashboard folder and call
+it `server.py`, or create that file with the same content. It serves
+`index.html`, the `assets/` folder, and one small JSON file per card from
+`.state/`. The port is 8787, and the token for the photo upload is at the top
+of the file. Change both if you need to.
 
 Run it by hand first:
 
@@ -45,8 +47,6 @@ python3 server.py
 
 Open http://localhost:8787 in the browser. You should see the page. Press
 Ctrl+C in the terminal to stop it.
-
-Change PORT in server.py if that port is taken.
 
 ### Start it at login
 
@@ -372,10 +372,11 @@ points in a file per day.
 
 ### The receiver
 
-Create `/home/YOUR_USER/dashboard/bin/location-receiver.py`. It reads `lat` and
-`lon` from the query string, appends one JSON line per point to
-`.state/tracks/YYYY-MM-DD.jsonl`, and adds a matching point to
-`.state/tracks/YYYY-MM-DD.gpx`. It listens on port 5055.
+Copy `server/location-receiver.py` from this repository into
+`/home/YOUR_USER/dashboard/bin/`. It reads `lat` and `lon` from the query
+string, appends one JSON line per point to `.state/tracks/YYYY-MM-DD.jsonl`,
+and adds a matching point to `.state/tracks/YYYY-MM-DD.gpx`. It listens on
+port 5055.
 
 Test it:
 
@@ -462,15 +463,16 @@ Make a long random token on the laptop:
 python3 -c "import secrets; print(secrets.token_urlsafe(32))"
 ```
 
-Copy the output into the phone macro and into the server. Do not put it in this
-repository.
+Copy the output into the phone macro and into the token line at the top of
+`server/server.py`. Do not put the real token in this repository.
 
 ### The receiver
 
-Add a branch to the POST handler: when the path is `/api/intruder`, compare the
-`X-Token` header with YOUR_TOKEN and answer 403 when it does not match. Read the
-body, write it to `.state/photos/YYYY-MM-DD/HHMMSS.jpg` with mode 600, and answer
-with the file name. One file per photo, one folder per day.
+The upload branch is already in `server/server.py`. When the path is
+`/api/intruder`, it compares the `X-Token` header with your token and answers
+403 when it does not match. It writes the body to
+`.state/photos/YYYY-MM-DD/HHMMSS.jpg` with mode 600, one file per photo, one
+folder per day.
 
 The page shows the newest photo, its time and a short list of the last few.
 
