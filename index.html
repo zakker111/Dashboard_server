@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home server dashboard · mockup</title>
+<meta name="description" content="Static mockup of a home server dashboard. All values are invented.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="page-head">
+    <div class="brand">
+      <span class="dot" aria-hidden="true"></span>
+      <h1>Home server dashboard <span class="muted">· mockup</span></h1>
+    </div>
+    <div class="head-meta">
+      <span class="host">dashboard.example.lan</span>
+      <span class="clock">as of <b id="clock">--:--:--</b></span>
+    </div>
+    <p class="demo-note">Demo page. Every value is invented. Nothing is fetched and no data leaves this page.</p>
+  </header>
+
+  <div class="toolbar" role="toolbar" aria-label="Layout controls">
+    <span class="toolbar-hint">Tap a card header to fold it. Press and hold a header for 300 ms, then drag.</span>
+    <button class="btn ghost" type="button" id="fold-all">Fold all</button>
+    <button class="btn ghost" type="button" id="unfold-all">Unfold all</button>
+    <button class="btn" type="button" id="reset-layout">Reset layout</button>
+  </div>
+
+  <main class="grid" id="grid" aria-label="Dashboard cards"></main>
+
+  <footer class="page-foot muted">
+    Static mockup · all values invented · no network requests · no real addresses, names or secrets
+  </footer>
+
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
