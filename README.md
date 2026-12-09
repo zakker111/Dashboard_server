@@ -7,6 +7,18 @@ This is a personal hobby project. It is not a product and it has no support.
 The page in this repository is a **mockup**: every value in it is invented.
 The guide below describes the real setup that the mockup is copied from.
 
+## What is in this repository
+
+- `index.html` and `assets/` are the demo page. It shows fixed example values.
+- `server/server.py` is a small server. It serves the page, the card layout and
+  the photo upload.
+- `server/location-receiver.py` receives the phone position.
+- `README.md` is this guide. `LICENSE` is the MIT licence.
+
+The demo page does not read real values. The reader that reads the machine
+numbers is not in this repository, except the SSD reader in section 4. Section 3
+lists what such a reader must read.
+
 ## What you need
 
 - A Linux computer that stays on. The steps assume Debian or Ubuntu.
@@ -32,13 +44,19 @@ mkdir -p /home/YOUR_USER/dashboard/.state
 cd /home/YOUR_USER/dashboard
 ```
 
-Copy `server/server.py` from this repository into the dashboard folder and call
-it `server.py`, or create that file with the same content. It serves
-`index.html`, the `assets/` folder, and one small JSON file per card from
-`.state/`. The port is 8787, and the token for the photo upload is at the top
-of the file. Change both if you need to.
+Copy the page into the same folder:
 
-Run it by hand first:
+```bash
+cp index.html /home/YOUR_USER/dashboard/
+cp -r assets /home/YOUR_USER/dashboard/
+```
+
+Get `server/server.py` from this repository and save it as
+`/home/YOUR_USER/dashboard/server.py`. That file serves `index.html`, the
+`assets/` folder, the JSON files in `.state/`, and the photo upload. The port is
+8787 and the token is at the top of the file.
+
+Test it first:
 
 ```bash
 cd /home/YOUR_USER/dashboard
@@ -47,6 +65,8 @@ python3 server.py
 
 Open http://localhost:8787 in the browser. You should see the page. Press
 Ctrl+C in the terminal to stop it.
+
+Change PORT in server.py if that port is taken.
 
 ### Start it at login
 
@@ -118,8 +138,9 @@ Where the state lives:
 
 - In the mockup, the browser keeps it in localStorage under the key
   `home-dashboard-mockup:layout:v1`.
-- In a real setup, the page sends the same object to `POST /api/layout`. The
-  server writes `.state/layout.json` with mode 600. The page reads it at load.
+- The demo page only saves it in the browser. A real page must also send the
+  same object to `POST /api/layout`. The server then writes
+  `.state/layout.json` with mode 600, and the page reads it at load.
 
 The state object looks like this:
 
@@ -178,6 +199,11 @@ Notes on the numbers:
   keep the last value in `.state/` to get daily totals.
 - df -B1 prints bytes. The last column is the mount point.
 
+The server does not read these sources. A separate reader must write one small
+JSON file per card into `.state/`, and the page must ask the server for that
+file. This guide has one reader, in section 4. Use it as the pattern for the
+others.
+
 For temperatures, install lm-sensors once:
 
 ```bash
@@ -227,8 +253,9 @@ Power_On_Hours (ID 9), Temperature_Celsius (ID 194) and Total_LBA_Written
 
 ### Write the JSON as root, every 5 minutes
 
-The dashboard must not run smartctl itself. A root timer writes one small file,
-and the page only reads that file.
+smartctl needs root. The dashboard runs as your own user, so it cannot call
+smartctl itself. A root timer writes one small file, and the page only reads
+that file.
 
 Create `/home/YOUR_USER/dashboard/bin/ssd-health.sh`:
 
@@ -471,8 +498,8 @@ Copy the output into the phone macro and into the token line at the top of
 The upload branch is already in `server/server.py`. When the path is
 `/api/intruder`, it compares the `X-Token` header with your token and answers
 403 when it does not match. It writes the body to
-`.state/photos/YYYY-MM-DD/HHMMSS.jpg` with mode 600, one file per photo, one
-folder per day.
+`.state/photos/YYYY-MM-DD/HHMMSS.jpg` with mode 600. That is one file per photo
+and one folder per day.
 
 The page shows the newest photo, its time and a short list of the last few.
 
