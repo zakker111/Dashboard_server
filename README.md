@@ -1,7 +1,7 @@
 # Dashboard_server
 
 A home server dashboard for one Linux laptop. One page shows the machine, the
-network, the phone location, the door camera and a few services.
+network, the phone location, the phone camera and a few services.
 
 This is a personal hobby project. It is not a product and it has no support.
 The page in this repository is a **mockup**: every value in it is invented.
@@ -309,10 +309,10 @@ Create `/home/YOUR_USER/dashboard/bin/ssd-health.sh`:
 #!/bin/sh
 set -eu
 OUT=/home/YOUR_USER/dashboard/.state/ssd.json
-/usr/sbin/smartctl -A -j /dev/nvme0 > "$OUT.tmp"
-mv "$OUT.tmp" "$OUT"
-chown YOUR_USER:YOUR_USER "$OUT"
-chmod 600 "$OUT"
+/usr/sbin/smartctl -A -j /dev/nvme0 > "\$OUT.tmp"
+mv "\$OUT.tmp" "\$OUT"
+chown YOUR_USER:YOUR_USER "\$OUT"
+chmod 600 "\$OUT"
 ```
 
 Make it runnable:
@@ -514,12 +514,12 @@ Create `/home/YOUR_USER/dashboard/bin/tracks-cleanup.sh`:
 #!/bin/sh
 set -eu
 DIR=/home/YOUR_USER/dashboard/.state/tracks
-YESTERDAY=$(date -d yesterday +%Y-%m-%d)
-GPX="$DIR/$YESTERDAY.gpx"
-if [ -f "$GPX" ] && ! tail -n 1 "$GPX" | grep -q '</gpx>'; then
-  printf '</trkseg></trk></gpx>\n' >> "$GPX"
+YESTERDAY=\$(date -d yesterday +%Y-%m-%d)
+GPX="\$DIR/\$YESTERDAY.gpx"
+if [ -f "\$GPX" ] && ! tail -n 1 "\$GPX" | grep -q '</gpx>'; then
+  printf '</trkseg></trk></gpx>\n' >> "\$GPX"
 fi
-find "$DIR" -type f -mtime +7 -delete
+find "\$DIR" -type f -mtime +7 -delete
 ```
 
 The script closes yesterday's GPX file, then deletes files older than 7 days.
@@ -566,7 +566,8 @@ location.
 
 ## 7. Intruder photos
 
-The phone takes one picture after a failed unlock and posts it to the laptop.
+The phone takes one picture with its front camera after a failed unlock, and
+posts it to the laptop.
 
 ### The token
 
@@ -700,7 +701,7 @@ Test the key:
 
 ```bash
 curl -s 'https://api.digitransit.fi/geocoding/v1/search?text=Example%20Station&size=1' \
-  -H "digitransit-subscription-key: $(cat /home/YOUR_USER/.secrets/digitransit.key)"
+  -H "digitransit-subscription-key: \$(cat /home/YOUR_USER/.secrets/digitransit.key)"
 ```
 
 You should see JSON with one place.
